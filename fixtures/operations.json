@@ -1,0 +1,19 @@
+{
+  "record-binding": {
+    "fields": [
+      "person",
+      "credential",
+      "custody",
+      "check"
+    ],
+    "lost_replies": []
+  },
+  "retire-binding": {
+    "fields": [
+      "person",
+      "credential",
+      "check"
+    ],
+    "lost_replies": []
+  }
+}

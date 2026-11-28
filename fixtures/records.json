@@ -1,0 +1,146 @@
+{
+  "registry_subjects": [
+    {
+      "id": "person-1",
+      "issuer": "civic-east",
+      "subject": "N-133",
+      "contact_hint": "共享联系点甲"
+    },
+    {
+      "id": "person-2",
+      "issuer": "civic-east",
+      "subject": "N-824",
+      "contact_hint": "共享联系点甲"
+    },
+    {
+      "id": "person-3",
+      "issuer": "civic-west",
+      "subject": "N-133",
+      "contact_hint": "站内联系点乙"
+    }
+  ],
+  "identity_checks": [
+    {
+      "id": "check-1",
+      "person": "person-1",
+      "channel": "self",
+      "verifier": "civic-east",
+      "terminal": "private-S",
+      "at": "2031-06-06T10:01:00+08:00"
+    },
+    {
+      "id": "check-2",
+      "person": "person-1",
+      "channel": "counter",
+      "verifier": "agent-P",
+      "terminal": "desk-1",
+      "at": "2031-06-06T10:05:00+08:00"
+    },
+    {
+      "id": "check-3",
+      "person": "person-2",
+      "channel": "counter",
+      "verifier": "agent-P",
+      "terminal": "desk-1",
+      "at": "2031-06-06T10:07:00+08:00"
+    },
+    {
+      "id": "check-4",
+      "person": "person-3",
+      "channel": "counter",
+      "verifier": "agent-Q",
+      "terminal": "desk-2",
+      "at": "2031-06-06T11:03:00+08:00"
+    }
+  ],
+  "help_sessions": [
+    {
+      "id": "helper-1",
+      "assistant": "vol-K",
+      "check": "check-2",
+      "desk": "desk-1",
+      "fields": [
+        "联系偏好",
+        "预约地点"
+      ],
+      "starts": "2031-06-06T10:05:00+08:00",
+      "ends": "2031-06-06T10:50:00+08:00"
+    },
+    {
+      "id": "helper-2",
+      "assistant": "vol-K",
+      "check": "check-3",
+      "desk": "desk-1",
+      "fields": [
+        "预约地点"
+      ],
+      "starts": "2031-06-06T10:30:00+08:00",
+      "ends": "2031-06-06T11:00:00+08:00"
+    }
+  ],
+  "enrollment_intents": [
+    {
+      "id": "choice-1",
+      "person": "person-1",
+      "check": "check-1",
+      "operator": "person-1",
+      "mode": "local_device",
+      "custody": "private-S",
+      "handover": "pass",
+      "at": "2031-06-06T10:21:00+08:00"
+    },
+    {
+      "id": "choice-2",
+      "person": "person-1",
+      "check": "check-2",
+      "operator": "person-1",
+      "mode": "resident_card",
+      "custody": "card-V1",
+      "handover": "pass",
+      "at": "2031-06-06T10:22:00+08:00"
+    },
+    {
+      "id": "choice-3",
+      "person": "person-2",
+      "check": "check-3",
+      "operator": "vol-K",
+      "mode": "resident_card",
+      "custody": "card-V2",
+      "handover": "not_confirmed",
+      "at": "2031-06-06T10:40:00+08:00"
+    },
+    {
+      "id": "choice-4",
+      "person": "person-3",
+      "check": "check-4",
+      "operator": "person-3",
+      "mode": "resident_card",
+      "custody": "card-V3",
+      "handover": "pass",
+      "at": "2031-06-06T11:12:00+08:00"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "draft-H",
+      "person": "person-1",
+      "owner_session": "helper-1",
+      "confirmed": true,
+      "item": "课程报名"
+    },
+    {
+      "id": "draft-I",
+      "person": "person-2",
+      "owner_session": "helper-2",
+      "confirmed": true,
+      "item": "上门咨询"
+    },
+    {
+      "id": "draft-J",
+      "person": "person-1",
+      "owner_session": "private-S",
+      "confirmed": false,
+      "item": "站内提示"
+    }
+  ]
+}
